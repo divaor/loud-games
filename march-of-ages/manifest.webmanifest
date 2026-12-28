@@ -1,0 +1,12 @@
+{
+  "name": "March of Ages", "short_name": "March of Ages",
+  "description": "Lead an army through history's battles. No ads, no accounts, nothing to buy.",
+  "start_url": "./", "scope": "./", "display": "fullscreen",
+  "background_color": "#12315c", "theme_color": "#12315c",
+  "icons": [
+    { "src": "icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

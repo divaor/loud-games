@@ -1,0 +1,12 @@
+{
+  "name": "Loud Games", "short_name": "Loud Games",
+  "description": "Action games with no ads, no accounts and nothing to buy.",
+  "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#1b1233", "theme_color": "#1b1233",
+  "icons": [
+    { "src": "icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,33 @@
+// The build fills in the version and the file list (see vite.config.ts).
+const CACHE = 'loud-games-c15195bbbe90'
+const FILES = ["icon-192.png","icon-512.png","icon.svg","manifest.webmanifest","march-of-ages/cover.jpg","march-of-ages/giants.bin","march-of-ages/giants.json","march-of-ages/icon-192.png","march-of-ages/icon-512.png","march-of-ages/icon.svg","march-of-ages/manifest.webmanifest","march-of-ages/people.bin","march-of-ages/people.json","march-of-ages/scenery.bin","march-of-ages/scenery.json","march-of-ages/stone.bin","march-of-ages/stone.json","march-of-ages/world.bin","march-of-ages/world.json","assets/lilita-one-latin-400-normal-DJTEF1DC.woff2","assets/march-DT377GI1.css","assets/march-E9mr41Dv.js","assets/offline-C20w--Br.js","assets/offline-CrbOR7tc.css","assets/shelf-CoVIZcr-.css","assets/shelf-kajDIojv.js","./","./march-of-ages/"]
+
+// A new version waits until every open page of the old one is closed, so a page
+// never loses the files it was built with. "reload" skips the browser's own
+// cache, which could otherwise pair an old page with new files.
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(file => new Request(file, { cache: 'reload' })))))
+})
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('loud-games-') && k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  )
+})
+
+self.addEventListener('fetch', event => {
+  const { request } = event
+  const url = new URL(request.url)
+  if (request.method !== 'GET' || url.origin !== location.origin) return
+  // Some servers send "Vary: Origin", which would hide stored files from script tags.
+  const stored = key => caches.match(key, { ignoreVary: true, ignoreSearch: true })
+  // The page itself comes from the network when there is one, so updates arrive.
+  event.respondWith(
+    request.mode === 'navigate'
+      ? fetch(request, { cache: 'no-cache' }).catch(async () => (await stored(url.pathname.replace(/index\.html$/, ''))) ?? stored('./'))
+      : stored(request).then(hit => hit ?? fetch(request)),
+  )
+})

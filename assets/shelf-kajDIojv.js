@@ -1,0 +1,1 @@
+import{t as e}from"./offline-C20w--Br.js";e(`./`);
