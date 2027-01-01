@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#241b26" />
+    <title>Fourteen Down</title>
+    <script type="module" crossorigin src="../assets/kitchen-ItsUP0SS.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/preload-helper-CkLWmDx6.js">
+    <link rel="stylesheet" crossorigin href="../assets/kitchen-BV-efjFM.css">
+  </head>
+  <body data-look="film">
+    <canvas id="c" aria-label="Fourteen Down"></canvas>
+    <div id="iris" hidden></div>
+    <p id="dawn" aria-live="polite"><b></b><span></span></p>
+    <button type="button" id="gear" class="round" data-label="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14M5 12h14M5 16.5h14" /></svg>
+    </button>
+    <p id="where"><b></b><span></span></p>
+    <div id="note" role="status"></div>
+    <section id="title">
+      <h1 data-t="title"></h1>
+      <p id="sub"></p>
+      <button type="button" id="enter" disabled><span id="go"></span><span data-t="loading"></span></button>
+      <div class="group" role="group" data-label="language">
+        <button type="button" data-lang="en">English</button>
+        <button type="button" data-lang="es">Español</button>
+      </div>
+    </section>
+    <button type="button" id="goal"></button>
+    <div id="seat">
+      <button type="button" id="again" hidden></button>
+      <button type="button" id="stand" data-t="stand" hidden></button>
+    </div>
+    <iframe id="puzzle" title="Puzzle"></iframe>
+    <div id="cover" aria-hidden="true"></div>
+    <button type="button" id="busy" hidden></button>
+    <button type="button" id="friend" data-t="friend" hidden></button>
+    <div id="blink" hidden></div>
+
+    <div id="menu" class="panel" role="dialog" aria-modal="true" data-label="menu" hidden>
+      <div class="card">
+        <h2 data-t="menu"></h2>
+        <div class="row"><span data-t="language"></span>
+          <div class="group" role="group" data-label="language">
+            <button type="button" data-lang="en">English</button>
+            <button type="button" data-lang="es">Español</button>
+          </div>
+        </div>
+        <button type="button" class="row switch" id="sound" role="switch"><span data-t="sound"></span><b></b></button>
+        <button type="button" class="row switch" id="rounds" role="switch"><span><span data-t="hide"></span><small data-t="hideNote"></small></span><b></b></button>
+        <button type="button" class="row" id="openList" data-n="list" hidden></button>
+        <button type="button" class="row" id="openBook" data-n="book" hidden></button>
+        <button type="button" class="row" id="wall" data-t="trophies"></button>
+        <div class="row" id="days" hidden><span data-t="days"></span><div class="group" role="group" data-label="days"></div></div>
+        <button type="button" class="row switch" id="along" hidden><span><span data-t="along"></span><small data-t="alongNote"></small></span></button>
+        <button type="button" class="row" id="again2"></button>
+        <button type="button" class="shut main" data-t="close"></button>
+      </div>
+    </div>
+    <div id="trophies" class="panel" role="dialog" aria-modal="true" data-label="trophies" hidden>
+      <div class="card wide">
+        <h2><span data-t="trophies"></span> <i id="tally"></i></h2>
+        <div id="grid"></div>
+        <p id="about" aria-live="polite"></p>
+        <button type="button" class="shut main" data-t="close"></button>
+      </div>
+    </div>
+    <div id="list" class="panel" role="dialog" aria-modal="true" aria-labelledby="listName" hidden>
+      <div class="card notepad">
+        <h2 id="listName" data-n="list"></h2>
+        <ol id="names"></ol>
+        <div id="favours"></div>
+        <button type="button" class="shut main" data-t="close"></button>
+      </div>
+    </div>
+    <div id="book" class="panel" role="dialog" aria-modal="true" aria-labelledby="bookName" hidden>
+      <div class="card wide ledger">
+        <h2><span id="bookName" data-n="book"></span> <i id="stamps"></i></h2>
+        <p id="bookNote" data-n="bookNote"></p>
+        <div id="tabs" role="tablist"></div>
+        <div id="leaf"></div>
+        <button type="button" class="shut main" data-t="close"></button>
+      </div>
+    </div>
+    <div id="end" class="panel" role="dialog" aria-modal="true" hidden>
+      <div class="card paper">
+        <h2 id="day"></h2>
+        <dl id="sum"></dl>
+        <p id="soon"></p>
+        <button type="button" class="main" id="tomorrow" hidden></button>
+        <button type="button" class="shut main" id="walk"></button>
+      </div>
+    </div>
+    <p id="failed" data-t="failed" hidden></p>
+  </body>
+</html>
