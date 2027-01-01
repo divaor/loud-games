@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#241b26" />
     <title>Fourteen Down</title>
-    <script type="module" crossorigin src="../assets/kitchen-ytnUSzhg.js"></script>
+    <script type="module" crossorigin src="../assets/kitchen-D_vhQtiy.js"></script>
     <link rel="modulepreload" crossorigin href="../assets/preload-helper-CkLWmDx6.js">
-    <link rel="stylesheet" crossorigin href="../assets/kitchen-Br81eoo8.css">
+    <link rel="stylesheet" crossorigin href="../assets/kitchen-CfOzGF95.css">
   </head>
   <body data-look="film">
     <canvas id="c" aria-label="Fourteen Down"></canvas>
@@ -48,6 +48,14 @@
           </div>
         </div>
         <button type="button" class="row switch" id="sound" role="switch"><span data-t="sound"></span><b></b></button>
+        <div class="row" id="edition"><span data-t="edition"></span>
+          <div class="group" role="group" data-label="edition">
+            <button type="button" data-edition="morning"></button>
+            <button type="button" data-edition="late"></button>
+            <button type="button" data-edition="night"></button>
+          </div>
+          <small aria-live="polite"></small>
+        </div>
         <div class="row"><span data-t="fine"></span>
           <div class="group" id="fine" role="group" data-label="fine">
             <button type="button" data-fine="auto" data-t="auto"></button>
@@ -57,10 +65,11 @@
         </div>
         <button type="button" class="row switch" id="rounds" role="switch"><span><span data-t="hide"></span><small data-t="hideNote"></small></span><b></b></button>
         <button type="button" class="row" id="openList" data-n="list" hidden></button>
+        <button type="button" class="row" id="openNotes" hidden></button>
         <button type="button" class="row" id="openPaper" hidden></button>
         <button type="button" class="row" id="openBook" data-n="book" hidden></button>
         <button type="button" class="row" id="wall" data-t="trophies"></button>
-        <div class="row" id="days" hidden><span data-t="days"></span><div class="group" role="group" data-label="days"></div></div>
+        <div class="row" id="days" hidden><span data-t="days"></span><div class="group" role="group" data-label="days"></div><small aria-live="polite"></small></div>
         <button type="button" class="row switch" id="along" hidden><span><span data-t="along"></span><small data-t="alongNote"></small></span></button>
         <button type="button" class="row" id="again2"></button>
         <button type="button" class="shut main" data-t="close"></button>
@@ -71,6 +80,14 @@
         <h2><span data-t="trophies"></span> <i id="tally"></i></h2>
         <div id="grid"></div>
         <p id="about" aria-live="polite"></p>
+        <button type="button" class="shut main" data-t="close"></button>
+      </div>
+    </div>
+    <div id="notebook" class="panel" role="dialog" aria-modal="true" aria-labelledby="noteName" hidden>
+      <div class="card wide ruled">
+        <h2 id="noteName"></h2>
+        <div id="noteDays" role="tablist"></div>
+        <div id="said"></div>
         <button type="button" class="shut main" data-t="close"></button>
       </div>
     </div>
@@ -103,6 +120,7 @@
         <h2 id="day"></h2>
         <dl id="sum"></dl>
         <p id="soon"></p>
+        <p id="nights" hidden></p>
         <button type="button" class="main" id="tomorrow" hidden></button>
         <button type="button" class="shut main" id="walk"></button>
       </div>
